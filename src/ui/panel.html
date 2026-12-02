@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NetPulse</title>
+  <link rel="stylesheet" href="panel.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Minimal Header -->
+    <header class="header">
+      <div class="header-top">
+        <div class="brand" title="Passive Always-On Capture">
+          <span class="status-dot" id="captureStatusDot"></span>
+          <span class="brand-name">NetPulse</span>
+          <span class="badge-deep hidden" id="deepBadge">DEEP</span>
+        </div>
+
+        <select id="tabSelect" class="tab-select" title="Active browser tab"></select>
+
+        <div class="header-actions">
+          <button id="btnPause" class="icon-btn" title="Pause / Resume capture">⏸</button>
+          <button id="btnClear" class="icon-btn" title="Clear logs">✕</button>
+          <div class="menu-wrap">
+            <button id="btnMenu" class="icon-btn" title="More options">⋯</button>
+            <div class="dropdown-menu hidden" id="moreMenu">
+              <button class="menu-item" id="menuDeepMode">
+                <span>Deep Mode (CDP)</span>
+                <span class="menu-state" id="menuDeepState">Off</span>
+              </button>
+              <button class="menu-item" id="menuPreserve">
+                <span>Preserve Log</span>
+                <span class="menu-state" id="menuPreserveState">On</span>
+              </button>
+              <div class="menu-divider"></div>
+              <button class="menu-item" id="menuExportHar">Export HAR</button>
+              <button class="menu-item" id="menuOpenFullTab">Open in Full Tab</button>
+              <button class="menu-item" id="menuSettings">Settings…</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-filter">
+        <div class="search-wrap">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search URL, method, status, or body…"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button id="btnClearSearch" class="clear-search hidden" title="Clear">✕</button>
+        </div>
+
+        <div class="filter-row">
+          <div class="segmented" id="quickFilters">
+            <button class="seg-btn active" data-filter="all">All</button>
+            <button class="seg-btn" data-filter="api">API</button>
+            <button class="seg-btn" data-filter="ws">WS</button>
+            <button class="seg-btn" data-filter="doc">Doc</button>
+            <button class="seg-btn" data-filter="err">Errors</button>
+          </div>
+          <span class="count-label" id="statsSummary">0 requests</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Workspace -->
+    <main class="workspace">
+      <section class="list-pane" id="listPane">
+        <div class="request-list" id="requestList"></div>
+        <div class="empty-state hidden" id="emptyState">
+          <div class="empty-title">No network activity yet</div>
+          <div class="empty-sub">
+            Recording runs automatically in the background — no DevTools or refresh needed.
+          </div>
+        </div>
+      </section>
+
+      <section class="detail-pane hidden" id="detailPane"></section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="settingsModal"></div>
+  <div class="toast hidden" id="toast"></div>
+
+  <script type="module" src="panel.js"></script>
+</body>
+</html>
